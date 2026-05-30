@@ -1,0 +1,150 @@
+* {
+	box-sizing: border-box;
+	font-family: sans-serif;
+	--background: #ccc;
+	--border-br: 2px solid #666;
+	--border-tl: 2px solid #eee;
+}
+
+body {
+	margin: 0;
+	display: grid;
+	width: min-content;
+	min-height: 100vh;
+	min-width: 100vh;
+	grid-template-areas:
+		"header header"
+		"game  sidebar"
+		"footer footer";
+	grid-template-rows: max-content max-content auto;
+	border-bottom: var(--border-br);
+	border-right: var(--border-br);
+	border-top: var(--border-tl);
+	border-left: var(--border-tl);
+}
+
+header {
+	grid-area: header;
+}
+
+header h1 {
+	margin: 0;
+	font-size: 1.6em;
+	color: white;
+	background: linear-gradient(to right, #038, #4bb);
+}
+
+h1 {
+	text-align: center;
+}
+
+a {
+	color: black;
+}
+
+nav {
+	background-color: var(--background);
+	border-bottom: var(--border-br);
+	border-right: var(--border-br);
+	border-top: var(--border-tl);
+	border-left: var(--border-tl);
+}
+
+nav a {
+	padding: .5em 1em;
+	min-width: 5em;
+	background-color: var(--background);
+	border-bottom: var(--border-br);
+	border-right: var(--border-br);
+	border-top: var(--border-tl);
+	border-left: var(--border-tl);
+
+	&:hover {
+		background-color: #ddd;
+	}
+
+	&:active {
+		background-color: #aaa;
+	}
+}
+
+#playfield {
+	grid-area: game;
+	border-bottom: var(--border-br);
+	border-right: var(--border-br);
+	border-top: var(--border-tl);
+	border-left: var(--border-tl);
+}
+
+#sidebar {
+	grid-area: sidebar;
+	padding: 10px;
+	display: grid;
+	grid-template-rows: min-content auto;
+	background-color: var(--background);
+	border-bottom: var(--border-br);
+	border-right: var(--border-br);
+	border-top: var(--border-tl);
+	border-left: var(--border-tl);
+}
+
+#pattern-library {
+	display: grid;
+	grid-template-columns: 1fr 1fr 1fr;
+	align-content: start;
+	gap: 10px;
+}
+
+.pattern {
+	box-sizing: content-box;
+	background: var(--background);
+	border-bottom: var(--border-br);
+	border-right: var(--border-br);
+	border-top: var(--border-tl);
+	border-left: var(--border-tl);
+	max-width: 120px;
+	height: min-content;
+
+	& h4 {
+		margin: 2px;
+		font-weight: normal;
+		white-space: nowrap;
+		overflow: hidden;
+		text-overflow: ellipsis;
+	}
+
+	& span {
+		margin: 2px;
+	}
+}
+
+.button {
+	cursor: pointer;
+}
+
+.flex-row {
+	display: flex;
+	flex-direction: row;
+	justify-content: center;
+	align-items: center;
+}
+
+.flex-col {
+	display: flex;
+	flex-direction: column;
+	justify-content: center;
+	align-items: center;
+}
+
+.max-gap {
+	margin: auto;
+}
+
+footer {
+	grid-area: footer;
+	background-color: var(--background);
+	border-bottom: var(--border-br);
+	border-right: var(--border-br);
+	border-top: var(--border-tl);
+	border-left: var(--border-tl);
+}

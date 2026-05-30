@@ -3,8 +3,77 @@
 <head>
 	<meta charset="UTF-8">
 	<title>Document</title>
+	<link rel="stylesheet" href="/style.css">
+	<style>
+		svg {
+			background-color: black;
+		}
+	</style>
 </head>
 <body>
-	<p>Hello world!</p>
+	<header>
+		<h1>Rule 90</h1>
+		<nav class="flex-row">
+			<a href="#">Play the game</a>
+			<a href="#">Browse patterns</a>
+			<div class="max-gap"></div>
+			<a href="#">Login</a>
+			<a href="#">Register</a>
+		</nav>
+	</header>
+	<!-- <canvas id="playfield"></canvas> -->
+	<svg id="playfield" class="game-window" width="600" height="600"></svg>
+	<section id="sidebar">
+		<h2>Patterns</h2>
+		<div id="pattern-library">
+			<article class="pattern">
+				<svg class="pattern-preview" width="120" height="80"></svg>
+				<h4>Example pattern</h4>
+				<div class="flex-row">
+					<span class="button">★</span>
+					<div class="max-gap"></div>
+					<span class="button">⬆</span>
+					<span>4.3</span>
+					<span class="button">⬇</span>
+				</div>
+			</article>
+			<article class="pattern">
+				<svg class="pattern-preview" width="120" height="80"></svg>
+				<h4>Example pattern</h4>
+				<div class="flex-row">
+					<span class="button">★</span>
+					<div class="max-gap"></div>
+					<span class="button">⬆</span>
+					<span>4.3</span>
+					<span class="button">⬇</span>
+				</div>
+			</article>
+			<article class="pattern">
+				<svg class="pattern-preview" width="120" height="80"></svg>
+				<h4>Example pattern</h4>
+				<div class="flex-row">
+					<span class="button">★</span>
+					<div class="max-gap"></div>
+					<span class="button">⬆</span>
+					<span>4.3</span>
+					<span class="button">⬇</span>
+				</div>
+			</article>
+			<article class="pattern">
+				<svg class="pattern-preview" width="120" height="80"></svg>
+				<h4>Example pattern</h4>
+				<div class="flex-row">
+					<span class="button">★</span>
+					<div class="max-gap"></div>
+					<span class="button">⬆</span>
+					<span>4.3</span>
+					<span class="button">⬇</span>
+				</div>
+			</article>
+		</div>
+	</section>
+	<footer>
+		<span>TODO: footer</span>
+	</footer>
 </body>
 </html>
