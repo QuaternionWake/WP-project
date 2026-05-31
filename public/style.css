@@ -9,14 +9,14 @@
 body {
 	margin: 0;
 	display: grid;
-	width: min-content;
 	min-height: 100vh;
-	min-width: 100vh;
+	min-width: 100vw;
 	grid-template-areas:
 		"header header"
 		"game  sidebar"
 		"footer footer";
 	grid-template-rows: max-content max-content auto;
+	grid-template-columns: auto 1fr;
 	border-bottom: var(--border-br);
 	border-right: var(--border-br);
 	border-top: var(--border-tl);
@@ -90,7 +90,8 @@ nav a {
 
 #pattern-library {
 	display: grid;
-	grid-template-columns: 1fr 1fr 1fr;
+	grid-template-columns: repeat(auto-fill, 124px);
+	/* grid-template-columns: 1fr 1fr 1fr; */
 	align-content: start;
 	gap: 10px;
 }
