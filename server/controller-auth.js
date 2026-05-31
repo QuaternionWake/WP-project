@@ -1,0 +1,41 @@
+const User = require("./model-user.js");
+const { generateToken } = require("./token.js");
+
+exports.register = async (req, res) => {
+	try {
+		const { username, password } = req.body;
+		const userExists = await User.findOne({ where: { name: username }});
+		if (userExists) {
+			return res.status(400).json({ error: "Username already exists" });
+		}
+
+		const user = await User.create({ name: username, password });
+		const token = generateToken(user.id);
+
+		res.status(201).json({ message: "User registered successfully", token, username: user.name });
+	} catch (err) {
+		return res.status(500).json({ error: err.message });
+	}
+}
+
+exports.login = async (req, res) => {
+	try {
+		const { username, password } = req.body;
+		console.log(req.body)
+		const user = await User.findOne({ where: { name: username }});
+		if (!user) {
+			return res.status(401).json({ error: "Username does not exist" });
+		}
+
+		const isValid = await user.validatePassword(password);
+		if (!isValid) {
+			return res.status(401).json({ error: "Invalid username or password" });
+		}
+
+		const token = generateToken(user.id);
+
+		res.json({ message: "Login successful", token, username: user.name });
+	} catch (err) {
+		return res.status(500).json({ error: err.message });
+	}
+}

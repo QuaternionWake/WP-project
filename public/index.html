@@ -4,6 +4,7 @@
 	<meta charset="UTF-8">
 	<title>Document</title>
 	<script src="/scripts/game.js"></script>
+	<script src="/scripts/auth.js"></script>
 	<link rel="stylesheet" href="/style.css">
 	<style>
 		svg, canvas {
@@ -13,67 +14,74 @@
 </head>
 <body>
 	<header>
-		<h1>Rule 90</h1>
+		<h1 class="title-bar">Rule 90</h1>
 		<nav class="flex-row">
-			<a href="#">Play the game</a>
-			<a href="#">Browse patterns</a>
+			<button>Play the game</button>
+			<button>Browse patterns</button>
 			<div class="max-gap"></div>
-			<a href="#">Login</a>
-			<a href="#">Register</a>
+			<div id="logged-out" class="flex-row">
+				<button id="login-btn" command="show-modal" commandfor="login-dialog">Login</button>
+				<button id="register-btn" command="show-modal" commandfor="register-dialog">Register</button>
+			</div>
+			<div id="logged-in" class="flex-row" style="display: none">
+				<button id="username-btn"></button>
+				<button id="logout-btn" onclick="onLogout()">Logout</button>
+			</div>
 		</nav>
 	</header>
 	<canvas id="playfield" width="600" height="600"></canvas>
 	<section id="sidebar">
 		<h2>Patterns</h2>
 		<div id="pattern-library">
-			<article class="pattern">
-				<svg class="pattern-preview" width="120" height="80"></svg>
-				<h4>Example pattern</h4>
-				<div class="flex-row">
-					<span class="button">★</span>
-					<div class="max-gap"></div>
-					<span class="button">⬆</span>
-					<span>4.3</span>
-					<span class="button">⬇</span>
-				</div>
-			</article>
-			<article class="pattern">
-				<svg class="pattern-preview" width="120" height="80"></svg>
-				<h4>Example pattern</h4>
-				<div class="flex-row">
-					<span class="button">★</span>
-					<div class="max-gap"></div>
-					<span class="button">⬆</span>
-					<span>4.3</span>
-					<span class="button">⬇</span>
-				</div>
-			</article>
-			<article class="pattern">
-				<svg class="pattern-preview" width="120" height="80"></svg>
-				<h4>Example pattern</h4>
-				<div class="flex-row">
-					<span class="button">★</span>
-					<div class="max-gap"></div>
-					<span class="button">⬆</span>
-					<span>4.3</span>
-					<span class="button">⬇</span>
-				</div>
-			</article>
-			<article class="pattern">
-				<svg class="pattern-preview" width="120" height="80"></svg>
-				<h4>Example pattern</h4>
-				<div class="flex-row">
-					<span class="button">★</span>
-					<div class="max-gap"></div>
-					<span class="button">⬆</span>
-					<span>4.3</span>
-					<span class="button">⬇</span>
-				</div>
-			</article>
+			<template id="pattern-card-template">
+				<article class="pattern" onclick="loadGame(this)">
+					<canvas class="pattern-preview" width="120" height="80"></canvas>
+					<h4 class="pattern-name"></h4>
+					<span class="pattern-author">by </span>
+					<div class="flex-row">
+						<span class="button" title="Favourite">★</span>
+						<div class="max-gap"></div>
+						<span class="button" title="Upvote">⬆</span>
+						<span>4.3</span>
+						<span class="button" title="Downvote">⬇</span>
+					</div>
+				</article>
+			</template>
 		</div>
 	</section>
 	<footer>
 		<span>TODO: footer</span>
 	</footer>
+	<dialog id="login-dialog" onclose="onDialogClose(event)">
+		<div class="title-bar">
+			<h3>Login</h3>
+			<button command="close" commandfor="login-dialog">✖</button>
+		</div>
+		<form id="login-form" onsubmit="login(event)" class="flex-col">
+			<label for="username">Username</label>
+			<input type="text" name="username" required>
+			<label for="password">Password</label>
+			<input type="password" name="password" required>
+			<input type="submit" value="Login">
+		</form>
+		<span id="login-msg"></span>
+	</dialog>
+	<dialog id="register-dialog" onclose="onDialogClose(event)">
+		<div class="title-bar">
+			<h3>Register</h3>
+			<button command="close" commandfor="register-dialog">✖</button>
+		</div>
+		<form id="register-form" onsubmit="register(event)" class="flex-col">
+			<label for="username">Username</label>
+			<input type="text" name="username" required>
+			<label for="password">Password</label>
+			<input type="password" name="password" required>
+			<label for="password">Confirm password</label>
+			<input type="password" name="confirm-password" required>
+			<input type="submit" value="Register">
+		</form>
+		<span id="register-msg"></span>
+	</dialog>
+	<script src="/scripts/startup.js"></script>
 </body>
 </html>

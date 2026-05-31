@@ -23,19 +23,38 @@ body {
 	border-left: var(--border-tl);
 }
 
+.title-bar {
+	margin: 0;
+	padding: 2px;
+	color: white;
+	background: linear-gradient(to right, #038, #4bb);
+	text-align: center;
+	position: relative;
+
+	& > * {
+		margin: 0;
+	}
+
+	& > button {
+		display: block;
+		position: absolute;
+		right: 0;
+		top: 0;
+		text-decoration: none;
+		font-weight: bold;
+		height: calc(100% - 0.2em);
+		margin: 0.1em;
+		padding: 0.1em; /* not good but eh */
+		aspect-ratio: 1;
+	}
+}
+
 header {
 	grid-area: header;
 }
 
 header h1 {
-	margin: 0;
 	font-size: 1.6em;
-	color: white;
-	background: linear-gradient(to right, #038, #4bb);
-}
-
-h1 {
-	text-align: center;
 }
 
 a {
@@ -50,9 +69,16 @@ nav {
 	border-left: var(--border-tl);
 }
 
-nav a {
-	padding: .5em 1em;
+nav button {
 	min-width: 5em;
+	font-size: 1rem;
+}
+
+button, input[type="submit"] {
+	padding: .5em 1em;
+	font-weight: normal;
+	text-decoration: underline;
+
 	background-color: var(--background);
 	border-bottom: var(--border-br);
 	border-right: var(--border-br);
@@ -81,22 +107,30 @@ nav a {
 	padding: 10px;
 	display: grid;
 	grid-template-rows: min-content auto;
+	height: 604px;
+	box-sizing: border-box;
 	background-color: var(--background);
 	border-bottom: var(--border-br);
 	border-right: var(--border-br);
 	border-top: var(--border-tl);
 	border-left: var(--border-tl);
+
+	& > h2 {
+		margin-top: 0;
+	}
 }
 
 #pattern-library {
 	display: grid;
 	grid-template-columns: repeat(auto-fill, 124px);
-	/* grid-template-columns: 1fr 1fr 1fr; */
 	align-content: start;
 	gap: 10px;
+	overflow: scroll;
 }
 
 .pattern {
+	display: flex;
+	flex-direction: column;
 	box-sizing: content-box;
 	background: var(--background);
 	border-bottom: var(--border-br);
@@ -116,6 +150,12 @@ nav a {
 
 	& span {
 		margin: 2px;
+	}
+
+	& .pattern-author {
+		font-size: 0.6em;
+		margin-top: 0;
+		color: dimgrey;
 	}
 }
 
@@ -148,4 +188,42 @@ footer {
 	border-right: var(--border-br);
 	border-top: var(--border-tl);
 	border-left: var(--border-tl);
+}
+
+dialog {
+	padding: 0;
+	padding-bottom: 1em;
+	width: 20em;
+	background-color: var(--background);
+	border-bottom: var(--border-br);
+	border-right: var(--border-br);
+	border-top: var(--border-tl);
+	border-left: var(--border-tl);
+}
+
+form {
+	padding: 0 1em;
+
+	& > label, & > input[type="submit"] {
+		margin-top: 0.6em;
+	}
+
+	& > input[type="text"], & > input[type="password"] {
+		width: 80%;
+	}
+}
+
+.msg {
+	font-weight: bold;
+	text-align: center;
+	margin: 0 1em;
+	display: block;
+}
+
+.msg-success {
+	color: green;
+}
+
+.msg-failure {
+	color: darkred;
 }

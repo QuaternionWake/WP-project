@@ -14,6 +14,13 @@ class Game {
 		}
 	}
 
+	setPatternStr(string) {
+		const arr = patternFromString(string);
+		for (let i=0; i<arr.length; i++) {
+			this.setCell(i, 0, arr[i]);
+		}
+	}
+
 	nextGeneration() {
 		const toUpdate = new Set();
 		this.rows.forEach((row, y) => {
@@ -32,15 +39,14 @@ class Game {
 		});
 	}
 
-	draw() {
-		const canvas = document.getElementById("playfield");
+	draw(canvas, scale) {
 		const ctx = canvas.getContext("2d");
 		ctx.fillStyle = "#fff";
 		ctx.clearRect(0, 0, canvas.width, canvas.height);
 
 		this.rows.forEach((row, y) => {
 			row.forEach(x => {
-				ctx.fillRect(x*5, y*5, 1*5, 1*5);
+				ctx.fillRect(x*scale, y*scale, 1*scale, 1*scale);
 			});
 		});
 	}
@@ -60,8 +66,65 @@ document.addEventListener("DOMContentLoaded", () => {
 
 function timeoutFn() {
 	game.nextGeneration();
-	game.draw();
+	game.draw(document.getElementById("playfield"), 5);
 	if (game.rows.size < 150) {
 		timeout = setTimeout(timeoutFn, 100);
 	}
+}
+
+function loadGame(element) {
+	game = new Game();
+	game.setPatternStr(element.dataset.string);
+	timeoutFn();
+}
+
+function patternFromString(string) {
+	const list = [];
+	for (const char of string) {
+		switch (char) {
+			case "0": list.push(false, false, false, false); break;
+			case "1": list.push( true, false, false, false); break;
+			case "2": list.push(false,  true, false, false); break;
+			case "3": list.push( true,  true, false, false); break;
+			case "4": list.push(false, false,  true, false); break;
+			case "5": list.push( true, false,  true, false); break;
+			case "6": list.push(false,  true,  true, false); break;
+			case "7": list.push( true,  true,  true, false); break;
+			case "8": list.push(false, false, false,  true); break;
+			case "9": list.push( true, false, false,  true); break;
+			case "a": case "A": list.push(false,  true, false, true); break;
+			case "b": case "B": list.push( true,  true, false, true); break;
+			case "c": case "C": list.push(false, false,  true, true); break;
+			case "d": case "D": list.push( true, false,  true, true); break;
+			case "e": case "E": list.push(false,  true,  true, true); break;
+			case "f": case "F": list.push( true,  true,  true, true); break;
+		}
+	}
+	return list;
+}
+
+function stringFromPattern(pattern) {
+	const chars = [];
+	for (let i=0; i<Math.ceil(pattern.length/4)*4; i+= 4) {
+		const value = pattern[i] + 2*pattern[i+1] + 4*pattern[i+2] + 8*pattern[i+3];
+		switch (value) {
+			case 0: chars.push("0");
+			case 1: chars.push("1");
+			case 2: chars.push("2");
+			case 3: chars.push("3");
+			case 4: chars.push("4");
+			case 5: chars.push("5");
+			case 6: chars.push("6");
+			case 7: chars.push("7");
+			case 8: chars.push("8");
+			case 9: chars.push("9");
+			case 10: chars.push("a");
+			case 11: chars.push("b");
+			case 12: chars.push("c");
+			case 13: chars.push("d");
+			case 14: chars.push("e");
+			case 15: chars.push("f");
+		}
+	}
+	return chars.join("");
 }

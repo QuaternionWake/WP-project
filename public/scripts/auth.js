@@ -1,0 +1,90 @@
+let username = null;
+let token = null;
+
+async function login(event) {
+	event.preventDefault();
+
+	const form = Object.fromEntries(new FormData(document.getElementById("login-form")));
+	try {
+		const response = await fetch("/login", {
+			method: "POST",
+			headers: { "Content-Type": "application/json" },
+			body: JSON.stringify(form),
+		})
+
+		const data = await response.json();
+		if (response.ok) {
+			showMsg("Successfully logged in!", "login-msg", "msg msg-success");
+			onLogin(data);
+		} else {
+			showMsg(`Failed to log in: ${data.error}.`, "login-msg", "msg msg-failure");
+		}
+	} catch (err) {
+		showMsg(`An unexpected error occurred: ${err}.`, "login-msg", "msg msg-failure");
+	}
+}
+
+async function register(event) {
+	event.preventDefault();
+
+	const form = Object.fromEntries(new FormData(document.getElementById("register-form")));
+	if (form["password"] !== form["confirm-password"]) {
+		showMsg("Passwords don't match.", "register-msg", "msg msg-failure");
+		return;
+	}
+
+	delete form["confirm-password"];
+	try {
+		const response = await fetch("/register", {
+			method: "POST",
+			headers: { "Content-Type": "application/json" },
+			body: JSON.stringify(form),
+		})
+
+		const data = await response.json();
+		if (response.ok) {
+			showMsg("Successfully registered!", "register-msg", "msg msg-success");
+			onLogin(data);
+		} else {
+			showMsg(`Failed to log in: ${data.error}.`, "register-msg", "msg msg-failure");
+		}
+	} catch (err) {
+		showMsg(`An unexpected error occurred: ${err}.`, "register-msg", "msg msg-failure");
+	}
+}
+
+function onLogout() {
+	username = null;
+	token = null;
+
+	const loggedInDiv = document.getElementById("logged-in");
+	loggedInDiv.style = "display: none";
+	const loggedOutDiv = document.getElementById("logged-out");
+	loggedOutDiv.style = "";
+	const usernameButton = document.getElementById("username-btn");
+	usernameButton.innerHTML = "";
+}
+
+function onLogin(data) {
+	username = data.username;
+	token = data.token;
+
+	const usernameButton = document.getElementById("username-btn");
+	usernameButton.innerHTML = username;
+	const loggedInDiv = document.getElementById("logged-in");
+	loggedInDiv.style = "";
+	const loggedOutDiv = document.getElementById("logged-out");
+	loggedOutDiv.style = "display: none";
+}
+
+function onDialogClose(event) {
+	const span = event.target.getElementsByTagName("span")[0];
+	span.innerHTML = "";
+	span.className = "";
+}
+
+function showMsg(message, id, className) {
+	const span = document.getElementById(id);
+	span.className = className;
+	span.innerHTML = message;
+}
