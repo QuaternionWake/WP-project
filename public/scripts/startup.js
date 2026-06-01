@@ -6,7 +6,6 @@ fetch("/pattern/")
 		const patternLibrary = document.getElementById("pattern-library");
 		const template = document.getElementById("pattern-card-template");
 		json.forEach(d => {
-			console.log(d);
 			const clone = document.importNode(template.content, true);
 			clone.childNodes[1].setAttribute("data-string", d.string);
 			const patternName = clone.querySelector(".pattern-name");

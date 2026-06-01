@@ -53,7 +53,7 @@ exports.getPatterns = async (req, res) => {
 
 		res.json(patterns);
 	} catch (err) {
-		console.log(err);
+		console.error(err);
 		return res.status(500).json({ error: err.message });
 	}
 }
