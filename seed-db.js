@@ -19,7 +19,7 @@ async function seedDb() {
 			{ name: "user2", password: "2" },
 			{ name: "jDoe", password: "1" },
 			{ name: "barfoo", password: "foobar" },
-		]);
+		], { individualHooks: true });
 
 		const patterns = await Pattern.bulkCreate([
 			{ user_id: users[0].id, name: "my pattern",             string: "aaaa" },
