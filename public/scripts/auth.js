@@ -53,6 +53,16 @@ async function register(event) {
 	}
 }
 
+let dialogCloseTimeout;
+
+function closeDialogs() {
+	const login = document.getElementById("login-dialog");
+	const register = document.getElementById("register-dialog");
+
+	login.close();
+	register.close();
+}
+
 function onLogout() {
 	username = null;
 	token = null;
@@ -75,12 +85,16 @@ function onLogin(data) {
 	loggedInDiv.style = "";
 	const loggedOutDiv = document.getElementById("logged-out");
 	loggedOutDiv.style = "display: none";
+
+	dialogCloseTimeout = setTimeout(closeDialogs, 1000);
 }
 
 function onDialogClose(event) {
 	const span = event.target.getElementsByTagName("span")[0];
 	span.innerHTML = "";
 	span.className = "";
+
+	clearTimeout(dialogCloseTimeout);
 }
 
 function showMsg(message, id, className) {
