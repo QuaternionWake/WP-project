@@ -10,7 +10,7 @@ async function login(event) {
 			method: "POST",
 			headers: { "Content-Type": "application/json" },
 			body: JSON.stringify(form),
-		})
+		});
 
 		const data = await response.json();
 		if (response.ok) {
@@ -39,7 +39,7 @@ async function register(event) {
 			method: "POST",
 			headers: { "Content-Type": "application/json" },
 			body: JSON.stringify(form),
-		})
+		});
 
 		const data = await response.json();
 		if (response.ok) {
@@ -73,6 +73,11 @@ function onLogout() {
 	loggedOutDiv.style = "";
 	const usernameButton = document.getElementById("username-btn");
 	usernameButton.innerHTML = "";
+
+	const voteButtons = document.getElementsByClassName("vote-button");
+	for (const b of voteButtons) {
+		b.classList.remove("voted");
+	}
 }
 
 function onLogin(data) {
@@ -87,6 +92,7 @@ function onLogin(data) {
 	loggedOutDiv.style = "display: none";
 
 	dialogCloseTimeout = setTimeout(closeDialogs, 1000);
+	getUserVotes();
 }
 
 function onDialogClose(event) {

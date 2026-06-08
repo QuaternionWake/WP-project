@@ -159,6 +159,15 @@ button, input[type="submit"] {
 	}
 }
 
+.voted {
+	&[title="Upvote"] {
+		color: green;
+	}
+	&[title="Downvote"] {
+		color: red;
+	}
+}
+
 .button {
 	cursor: pointer;
 }
