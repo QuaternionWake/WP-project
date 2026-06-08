@@ -1,5 +1,7 @@
+const sequelize = require("./db.js");
 const Pattern = require("./model-pattern.js");
 const User = require("./model-user.js");
+const Vote = require("./model-vote.js");
 
 exports.createPattern = async (req, res) => {
 	try {
@@ -33,23 +35,31 @@ exports.getPatterns = async (req, res) => {
 	try {
 		const params = req.query;
 
-		let patterns;
+		let where = {};
 		if (params.userId) {
-			patterns = await Pattern.findAll({
-				where: { user_id: params.userId },
-				include: [{
-					model: User,
-					attributes: ["name"],
-				}],
-			});
-		} else {
-			patterns = await Pattern.findAll({
-				include: [{
-					model: User,
-					attributes: ["name"],
-				}],
-			});
+			where = { user_id: params.userId };
 		}
+
+		let patterns = await Pattern.findAll({
+			where,
+			include: [{
+				model: User,
+				attributes: ["id", "name"],
+			}, {
+				model: Vote,
+			}],
+		});
+
+		patterns = patterns.map(pat => ({
+			id: pat.id,
+			name: pat.name,
+			string: pat.string,
+			user: pat.User,
+			votes: {
+				up: pat.Votes.filter(v => v.up).length,
+				down: pat.Votes.filter(v => !v.up).length,
+			}
+		}));
 
 		res.json(patterns);
 	} catch (err) {

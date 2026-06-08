@@ -12,8 +12,11 @@ fetch("/pattern/")
 			patternName.innerHTML = d.name;
 			patternName.title = patternName.innerHTML;
 			const patternAuthor = clone.querySelector(".pattern-author");
-			patternAuthor.innerHTML += d.User.name;
+			patternAuthor.innerHTML += d.user.name;
 			patternAuthor.title = patternAuthor.innerHTML;
+			const voteCounts = clone.querySelector(".vote-counts");
+			voteCounts.innerHTML = d.votes.up + " / " + d.votes.down;
+			voteCounts.title = formatVoteTitle(d.votes.up, d.votes.down);
 			{
 				const canvas = clone.querySelector(".pattern-preview");
 				const game = new Game();
@@ -26,3 +29,9 @@ fetch("/pattern/")
 			patternLibrary.appendChild(clone);
 		});
 	});
+
+function formatVoteTitle(upvotes, downvotes) {
+	const upvotes_str = upvotes === 1 ? "1 upvote" : `${upvotes} upvotes`;
+	const downvotes_str = downvotes === 1 ? "1 downvote" : `${downvotes} downvotes`;
+	return upvotes_str + ", " + downvotes_str;
+}
