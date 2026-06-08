@@ -157,6 +157,10 @@ button, input[type="submit"] {
 		margin-top: 0;
 		color: dimgrey;
 	}
+
+	& canvas {
+		cursor: pointer;
+	}
 }
 
 .voted {

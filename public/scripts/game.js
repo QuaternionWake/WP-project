@@ -74,7 +74,7 @@ function timeoutFn() {
 
 function loadGame(element) {
 	game = new Game();
-	game.setPatternStr(element.dataset.string);
+	game.setPatternStr(element.parentNode.dataset.string);
 	timeoutFn();
 }
 
