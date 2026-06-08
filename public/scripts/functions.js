@@ -55,6 +55,7 @@ async function getUserVotes() {
 		return;
 	}
 
+	await patternPromise;
 	const res = await fetch("/vote/get", { headers: { "Authorization": "Bearer " + token } });
 	const votes = await res.json();
 	for (const vote of votes) {

@@ -67,6 +67,9 @@ function onLogout() {
 	username = null;
 	token = null;
 
+	window.sessionStorage.removeItem("username");
+	window.sessionStorage.removeItem("token");
+
 	const loggedInDiv = document.getElementById("logged-in");
 	loggedInDiv.style = "display: none";
 	const loggedOutDiv = document.getElementById("logged-out");
@@ -83,6 +86,9 @@ function onLogout() {
 function onLogin(data) {
 	username = data.username;
 	token = data.token;
+
+	window.sessionStorage.setItem("username", username);
+	window.sessionStorage.setItem("token", token);
 
 	const usernameButton = document.getElementById("username-btn");
 	usernameButton.innerHTML = username;

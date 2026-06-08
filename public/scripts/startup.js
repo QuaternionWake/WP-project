@@ -1,6 +1,6 @@
 "use strict";
 
-fetch("/pattern/")
+let patternPromise = fetch("/pattern/")
 	.then(res => res.json())
 	.then(json => {
 		const patternLibrary = document.getElementById("pattern-library");
@@ -30,3 +30,10 @@ fetch("/pattern/")
 			patternLibrary.appendChild(clone);
 		});
 	});
+
+username = window.sessionStorage.getItem("username");
+token = window.sessionStorage.getItem("token");
+
+if (username && token) {
+	onLogin({ username, token });
+}
