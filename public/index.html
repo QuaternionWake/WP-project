@@ -31,7 +31,12 @@
 			</div>
 		</nav>
 	</header>
-	<canvas id="playfield" width="600" height="600"></canvas>
+	<canvas id="playfield"
+		onmousedown="panningPlayfield = true"
+		onmouseup="panningPlayfield = false"
+		onmousemove="panPlayfield(event)"
+		onwheel="zoomPlayfield(event)"
+		width="600" height="600"></canvas>
 	<section id="sidebar">
 		<h2>Patterns</h2>
 		<div id="pattern-library">

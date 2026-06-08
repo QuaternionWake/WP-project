@@ -42,7 +42,8 @@ class Game {
 	draw(canvas, scale) {
 		const ctx = canvas.getContext("2d");
 		ctx.fillStyle = "#fff";
-		ctx.clearRect(0, 0, canvas.width, canvas.height);
+		const t = ctx.getTransform();
+		ctx.clearRect(-t.e / t.a, -t.f / t.d, canvas.width / t.a, canvas.height / t.d);
 
 		this.rows.forEach((row, y) => {
 			row.forEach(x => {
@@ -50,6 +51,44 @@ class Game {
 			});
 		});
 	}
+}
+
+let panningPlayfield = false;
+
+function panPlayfield(event) {
+	if (panningPlayfield && event.buttons == 1) {
+		const canvas = document.getElementById("playfield");
+		const ctx = canvas.getContext("2d");
+
+		const transform = ctx.getTransform();
+		transform.e += event.movementX;
+		transform.f += event.movementY;
+		ctx.setTransform(transform);
+
+		game.draw(canvas, 5);
+	} else {
+		panningPlayfield = false;
+	}
+}
+
+function zoomPlayfield(event) {
+	const canvas = document.getElementById("playfield");
+	const ctx = canvas.getContext("2d");
+
+	const transform = ctx.getTransform();
+
+	const cursorX = (event.offsetX - transform.e) / transform.a;
+	const cursorY = (event.offsetY - transform.f) / transform.d;
+
+	transform.a = Math.max(0.2, Math.min(20, transform.a + event.wheelDeltaY / 1000));
+	transform.d = Math.max(0.2, Math.min(20, transform.d + event.wheelDeltaY / 1000));
+
+	transform.e = event.offsetX - cursorX * transform.a;
+	transform.f = event.offsetY - cursorY * transform.d;
+
+	ctx.setTransform(transform);
+
+	game.draw(canvas, 5);
 }
 
 let game = new Game();
