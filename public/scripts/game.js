@@ -2,41 +2,31 @@
 
 class Game {
 	constructor() {
-		this.rows = new Map();
+		this.rows = new Array();
 	}
 
-	setCell(x, y, state) {
-		const row = this.rows.getOrInsert(y, new Set());
-		if (state) {
-			row.add(x);
-		} else {
-			row.delete(x);
+	randomizeStartingPosition() {
+		const newRow = [];
+		for (let i=0; i<150; i++) {
+			newRow.push(Math.random() < 0.5);
 		}
+		this.rows = [newRow];
 	}
 
 	setPatternStr(string) {
-		const arr = patternFromString(string);
-		for (let i=0; i<arr.length; i++) {
-			this.setCell(i, 0, arr[i]);
-		}
+		this.rows = [patternFromString(string)];
 	}
 
 	nextGeneration() {
-		const toUpdate = new Set();
-		this.rows.forEach((row, y) => {
-			row.forEach(x => {
-				toUpdate.add([x-1, y+1]);
-				toUpdate.add([x,   y  ]);
-				toUpdate.add([x+1, y+1]);
-			})
-		})
-		toUpdate.forEach(([x, y]) => {
-			const aboveRow = this.rows.get(y-1);
-			if (aboveRow === undefined) return;
-			// XOR
-			const result = aboveRow.has(x-1) !== aboveRow.has(x+1);
-			this.setCell(x, y, result);
-		});
+		const previousRow = this.rows[this.rows.length - 1];
+
+		const newRow = [];
+		for (let i=0; i<previousRow.length + 2; i++) {
+			const result = (previousRow[i-2] ?? false) !== (previousRow[i] ?? false);
+			newRow.push(result);
+		}
+
+		this.rows.push(newRow);
 	}
 
 	draw(canvas, scale) {
@@ -46,8 +36,10 @@ class Game {
 		ctx.clearRect(-t.e / t.a, -t.f / t.d, canvas.width / t.a, canvas.height / t.d);
 
 		this.rows.forEach((row, y) => {
-			row.forEach(x => {
-				ctx.fillRect(x*scale, y*scale, 1*scale, 1*scale);
+			row.forEach((cell, x) => {
+				if (cell) {
+					ctx.fillRect((x-y)*scale, y*scale, 1*scale, 1*scale);
+				}
 			});
 		});
 	}
@@ -80,8 +72,8 @@ function zoomPlayfield(event) {
 	const cursorX = (event.offsetX - transform.e) / transform.a;
 	const cursorY = (event.offsetY - transform.f) / transform.d;
 
-	transform.a = Math.max(0.2, Math.min(20, transform.a + event.wheelDeltaY / 1000));
-	transform.d = Math.max(0.2, Math.min(20, transform.d + event.wheelDeltaY / 1000));
+	transform.a = Math.max(0.1, Math.min(20, transform.a + event.wheelDeltaY / 1000));
+	transform.d = Math.max(0.1, Math.min(20, transform.d + event.wheelDeltaY / 1000));
 
 	transform.e = event.offsetX - cursorX * transform.a;
 	transform.f = event.offsetY - cursorY * transform.d;
@@ -95,19 +87,15 @@ let game = new Game();
 let timeout;
 
 document.addEventListener("DOMContentLoaded", () => {
-	for (let i=0; i<150; i++) {
-		if (Math.random() < 0.5) {
-			game.setCell(i, 0, true);
-		}
-	}
+	game.randomizeStartingPosition();
 	timeoutFn();
 });
 
 function timeoutFn() {
 	game.nextGeneration();
 	game.draw(document.getElementById("playfield"), 5);
-	if (game.rows.size < 150) {
-		timeout = setTimeout(timeoutFn, 100);
+	if (game.rows.length < 300) {
+		timeout = setTimeout(timeoutFn, 20);
 	}
 }
 
