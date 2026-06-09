@@ -5,7 +5,11 @@ class Game {
 		this.rows = new Array();
 	}
 
-	randomizeStartingPosition() {
+	clear() {
+		this.rows = [];
+	}
+
+	randomize() {
 		const newRow = [];
 		for (let i=0; i<150; i++) {
 			newRow.push(Math.random() < 0.5);
@@ -18,6 +22,7 @@ class Game {
 	}
 
 	nextGeneration() {
+		if (this.rows.length === 0) return;
 		const previousRow = this.rows[this.rows.length - 1];
 
 		const newRow = [];
@@ -84,18 +89,96 @@ function zoomPlayfield(event) {
 }
 
 let game = new Game();
-let timeout;
+let timeout = null;
 
+let maxRows = 300;
 document.addEventListener("DOMContentLoaded", () => {
-	game.randomizeStartingPosition();
+	game.randomize();
 	timeoutFn();
+	document.getElementById("max-rows-input").value = maxRows;
 });
 
 function timeoutFn() {
 	game.nextGeneration();
 	game.draw(document.getElementById("playfield"), 5);
-	if (game.rows.length < 300) {
+	if (game.rows.length < maxRows) {
 		timeout = setTimeout(timeoutFn, 20);
+	} else {
+		timeout = null;
+	}
+	updateNumRows();
+	setPlayButtonState();
+}
+
+function saveStartingPosition() {
+	// TODO
+}
+
+function setStartingPosition() {
+	const string = document.getElementById("starting-position-input").value;
+	const row = [];
+	for (const char of string) {
+		if (char === "0") {
+			row.push(false);
+		} else {
+			row.push(true);
+		}
+	}
+	game.clear();
+	game.rows[0] = row;
+	game.draw(document.getElementById("playfield"), 5);
+	updateNumRows();
+}
+
+function stepGame() {
+	if (game.rows.length < maxRows) {
+		game.nextGeneration();
+		game.draw(document.getElementById("playfield"), 5);
+	}
+}
+
+function playPauseGame() {
+	if (timeout === null && game.rows.length < maxRows) {
+		timeoutFn();
+	} else {
+		clearTimeout(timeout);
+		timeout = null;
+	}
+	setPlayButtonState();
+}
+
+function clearGame() {
+	game.clear();
+	game.draw(document.getElementById("playfield"), 5);
+	updateNumRows();
+}
+
+function randomizeGame() {
+	game.randomize();
+	game.draw(document.getElementById("playfield"), 5);
+	updateNumRows();
+}
+
+function setPlayButtonState() {
+	const playButton = document.getElementById("play-button");
+	if (timeout === null) {
+		playButton.innerHTML = "Play";
+	} else {
+		playButton.innerHTML = "Pause";
+	}
+}
+
+function updateNumRows() {
+	const span = document.getElementById("num-rows-text");
+	span.innerHTML = "Rows: " + game.rows.length + " / ";
+}
+
+function updateMaxRows(event) {
+	const number = Number(event.target.value);
+	if (number === number) {
+		maxRows = number;
+	} else {
+		event.target.value = maxRows;
 	}
 }
 

@@ -61,15 +61,16 @@ a {
 	color: black;
 }
 
-nav {
+.button-bar {
 	background-color: var(--background);
 	border-bottom: var(--border-br);
 	border-right: var(--border-br);
 	border-top: var(--border-tl);
 	border-left: var(--border-tl);
+	width: 100%;
 }
 
-nav button {
+button.bar-button {
 	min-width: 5em;
 	font-size: 1rem;
 }
@@ -94,8 +95,30 @@ button, input[type="submit"] {
 	}
 }
 
-#playfield {
+#num-rows-text {
+	margin-left: .5em
+}
+
+input[type="text"] {
+	background-color: #eee;
+	border: 1px solid #888;
+	font-size: 1rem;
+	margin: .5em;
+}
+
+#max-rows-input {
+	width: 5em;
+}
+
+#starting-position-input {
+	width: calc(100% - 375px);
+}
+
+#playfield-container {
 	grid-area: game;
+}
+
+#playfield {
 	border-bottom: var(--border-br);
 	border-right: var(--border-br);
 	border-top: var(--border-tl);
@@ -107,7 +130,7 @@ button, input[type="submit"] {
 	padding: 10px;
 	display: grid;
 	grid-template-rows: min-content auto;
-	height: 604px;
+	height: calc(604px + 2 * 45.5px);
 	box-sizing: border-box;
 	background-color: var(--background);
 	border-bottom: var(--border-br);

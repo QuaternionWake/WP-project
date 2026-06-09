@@ -17,27 +17,45 @@
 <body>
 	<header>
 		<h1 class="title-bar">Rule 90</h1>
-		<nav class="flex-row">
-			<button>Play the game</button>
-			<button>Browse patterns</button>
+		<nav class="flex-row button-bar">
+			<button class="bar-button">Play the game</button>
+			<button class="bar-button">Browse patterns</button>
 			<div class="max-gap"></div>
 			<div id="logged-out" class="flex-row">
-				<button id="login-btn" command="show-modal" commandfor="login-dialog">Login</button>
-				<button id="register-btn" command="show-modal" commandfor="register-dialog">Register</button>
+				<button id="login-btn" class="bar-button" command="show-modal" commandfor="login-dialog">Login</button>
+				<button id="register-btn" class="bar-button" command="show-modal" commandfor="register-dialog">Register</button>
 			</div>
 			<div id="logged-in" class="flex-row" style="display: none">
-				<button id="username-btn"></button>
-				<button id="logout-btn" onclick="onLogout()">Logout</button>
+				<button id="username-btn" class="bar-button"></button>
+				<button id="logout-btn" class="bar-button" onclick="onLogout()">Logout</button>
 			</div>
 		</nav>
 	</header>
-	<canvas id="playfield"
-		onmousedown="panningPlayfield = true"
-		onmouseup="panningPlayfield = false"
-		onmousemove="panPlayfield(event)"
-		onwheel="zoomPlayfield(event)"
-		width="600" height="600"></canvas>
-	<section id="sidebar">
+	<div id="playfield-container" class="flex-col">
+		<canvas id="playfield"
+				onmousedown="panningPlayfield = true"
+				onmouseup="panningPlayfield = false"
+				onmousemove="panPlayfield(event)"
+				onwheel="zoomPlayfield(event)"
+				width="600" height="600"></canvas>
+		<div class="flex-row button-bar">
+			<span style="margin-left: .5em;">Starting position: </span>
+			<input type="text" id="starting-position-input" placeholder="Binary string (e.g. 11001011)">
+			<div class="max-gap"></div>
+			<button id="set-starting-position-button" class="bar-button" onclick="setStartingPosition()">Set position</button>
+			<button id="save-starting-position-button" class="bar-button" command="show-modal" commandfor="save-pattern-dialog">Save</button>
+		</div>
+		<div class="flex-row button-bar">
+			<button id="step-button" class="bar-button" onclick="stepGame()">Step</button>
+			<button id="play-button" class="bar-button" onclick="playPauseGame()">Play</button>
+			<button id="clear-button" class="bar-button" onclick="clearGame()">Clear</button>
+			<button id="randomize-button" class="bar-button" onclick="randomizeGame()">Randomize</button>
+			<div class="max-gap"></div>
+			<span id="num-rows-text"></span>
+			<input type="text" id="max-rows-input" onblur="updateMaxRows(event)">
+		</div>
+	</div>
+		<section id="sidebar">
 		<h2>Patterns</h2>
 		<div id="pattern-library">
 			<template id="pattern-card-template">
@@ -88,6 +106,18 @@
 			<input type="submit" value="Register">
 		</form>
 		<span id="register-msg"></span>
+	</dialog>
+	<dialog id="save-pattern-dialog" onclose="onDialogClose(event)">
+		<div class="title-bar">
+			<h3>Save pattern</h3>
+			<button command="close" commandfor="save-pattern-dialog">✖</button>
+		</div>
+		<form id="save-pattern-form" onsubmit="register(event)" class="flex-col">
+			<label for="username">Title</label>
+			<input type="text" name="title" required>
+			<input type="submit" value="Save">
+		</form>
+		<span id="save-pattern-msg"></span>
 	</dialog>
 	<script src="/scripts/startup.js"></script>
 </body>
