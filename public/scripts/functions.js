@@ -40,8 +40,7 @@ function vote(event, vote) {
 			},
 			body: JSON.stringify({ patternId, vote }),
 		});
-		const voteButton = event.target.parentNode.querySelector(`[title=${vote === "up" ? "Upvote" :"Downvote"}]`);
-		voteButton.classList.add("voted");
+		event.target.classList.add("voted");
 		const voteCount = Number(card.dataset[vote + "votes"]);
 		card.dataset[vote + "votes"] = voteCount + 1;
 	}

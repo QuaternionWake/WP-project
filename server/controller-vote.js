@@ -20,7 +20,6 @@ exports.vote = async (req, res) => {
 		const { patternId, vote } = req.body;
 		const userId = req.userId;
 
-		const previousVote = await Vote.findOne({ where: { user_id: userId, pattern_id: patternId }});
 		let up;
 		switch (vote) {
 			case "up": up = true; break;
@@ -28,11 +27,7 @@ exports.vote = async (req, res) => {
 			default: return res.status(400).json({ message: "Invalid vote value" });
 		}
 
-		if (previousVote) {
-			previousVote.update({ up })
-		} else {
-			await Vote.create({ user_id: userId, pattern_id: patternId, up });
-		}
+		Vote.upsert({ user_id: userId, pattern_id: patternId, up });
 
 		res.json({ message: "Vote cast" });
 	} catch (err) {
@@ -46,8 +41,7 @@ exports.unvote = async (req, res) => {
 		const { patternId } = req.body;
 		const userId = req.userId;
 
-		const vote = await Vote.findOne({ where: { user_id: userId, pattern_id: patternId } });
-		vote.destroy();
+		await Vote.destroy({ where: { user_id: userId, pattern_id: patternId } });
 
 		res.status(204).json({ message: "Vote removed" });
 	} catch (err) {
