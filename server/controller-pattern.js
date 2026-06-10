@@ -11,6 +11,7 @@ exports.createPattern = async (req, res) => {
 		await Pattern.create({ user_id: userId, name, string });
 		res.status(201).json({ message: "Pattern created" });
 	} catch (err) {
+		console.error(err);
 		return res.status(500).json({ error: err.message });
 	}
 }
@@ -27,6 +28,7 @@ exports.deletePattern = async (req, res) => {
 		pattern.destroy();
 		res.status(204).json({ message: "Pattern deleted" });
 	} catch (err) {
+		console.error(err);
 		return res.status(500).json({ error: err.message });
 	}
 }

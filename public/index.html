@@ -43,7 +43,7 @@
 			<input type="text" id="starting-position-input" placeholder="Binary string (e.g. 11001011)">
 			<div class="max-gap"></div>
 			<button id="set-starting-position-button" class="bar-button" onclick="setStartingPosition()">Set position</button>
-			<button id="save-starting-position-button" class="bar-button" command="show-modal" commandfor="save-pattern-dialog">Save</button>
+			<button id="save-starting-position-button" class="bar-button" command="show-modal" commandfor="save-pattern-dialog" onclick="setupSavePatternCanvas()">Save</button>
 		</div>
 		<div class="flex-row button-bar">
 			<button id="step-button" class="bar-button" onclick="stepGame()">Step</button>
@@ -55,7 +55,7 @@
 			<input type="text" id="max-rows-input" onblur="updateMaxRows(event)">
 		</div>
 	</div>
-		<section id="sidebar">
+	<section id="sidebar">
 		<h2>Patterns</h2>
 		<div id="pattern-library">
 			<template id="pattern-card-template">
@@ -77,6 +77,7 @@
 	<footer>
 		<span>TODO: footer</span>
 	</footer>
+
 	<dialog id="login-dialog" onclose="onDialogClose(event)">
 		<div class="title-bar">
 			<h3>Login</h3>
@@ -112,9 +113,10 @@
 			<h3>Save pattern</h3>
 			<button command="close" commandfor="save-pattern-dialog">✖</button>
 		</div>
-		<form id="save-pattern-form" onsubmit="register(event)" class="flex-col">
-			<label for="username">Title</label>
-			<input type="text" name="title" required>
+		<form id="save-pattern-form" onsubmit="savePattern(event)" class="flex-col">
+			<label for="name">Name</label>
+			<input type="text" name="name" required>
+			<canvas id="save-pattern-preview" width="240" height="160"></canvas>
 			<input type="submit" value="Save">
 		</form>
 		<span id="save-pattern-msg"></span>

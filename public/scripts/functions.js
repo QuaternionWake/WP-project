@@ -77,3 +77,35 @@ function setCardVotes(card) {
 	voteCounts.innerHTML = upvotes + " / " + downvotes;
 	voteCounts.title = upvotes_str + ", " + downvotes_str;
 }
+
+function savePattern(event) {
+	event.preventDefault();
+	if (!token) {
+		// TODO: handle not being logged in
+		return;
+	}
+
+	const name = new FormData(document.getElementById("save-pattern-form")).get("name");
+	const string = binaryToHex(document.getElementById("starting-position-input").value);
+
+	fetch("/pattern/", {
+		method: "POST",
+		headers: {
+			"Content-Type": "application/json",
+			"Authorization": "Bearer " + token
+		},
+		body: JSON.stringify({ name, string }),
+	});
+}
+
+function setupSavePatternCanvas() {
+	const string = document.getElementById("starting-position-input").value;
+	const canvas = document.getElementById("save-pattern-preview");
+	const game = new Game();
+
+	game.setPatternStr(binaryToHex(string));
+	for (let i=0; i<40; i++) {
+		game.nextGeneration();
+	}
+	game.draw(canvas, 4);
+}

@@ -116,16 +116,7 @@ function saveStartingPosition() {
 
 function setStartingPosition() {
 	const string = document.getElementById("starting-position-input").value;
-	const row = [];
-	for (const char of string) {
-		if (char === "0") {
-			row.push(false);
-		} else {
-			row.push(true);
-		}
-	}
-	game.clear();
-	game.rows[0] = row;
+	game.setPatternStr(binaryToHex(string));
 	game.draw(document.getElementById("playfield"), 5);
 	updateNumRows();
 }
@@ -213,28 +204,31 @@ function patternFromString(string) {
 	return list;
 }
 
-function stringFromPattern(pattern) {
+function binaryToHex(string) {
 	const chars = [];
-	for (let i=0; i<Math.ceil(pattern.length/4)*4; i+= 4) {
-		const value = pattern[i] + 2*pattern[i+1] + 4*pattern[i+2] + 8*pattern[i+3];
-		switch (value) {
-			case 0: chars.push("0");
-			case 1: chars.push("1");
-			case 2: chars.push("2");
-			case 3: chars.push("3");
-			case 4: chars.push("4");
-			case 5: chars.push("5");
-			case 6: chars.push("6");
-			case 7: chars.push("7");
-			case 8: chars.push("8");
-			case 9: chars.push("9");
-			case 10: chars.push("a");
-			case 11: chars.push("b");
-			case 12: chars.push("c");
-			case 13: chars.push("d");
-			case 14: chars.push("e");
-			case 15: chars.push("f");
-		}
+	for (let i=0; i<string.length; i+=4) {
+		chars.push(binaryToHex4(string.slice(i)));
 	}
 	return chars.join("");
+}
+
+function binaryToHex4(string) {
+	switch (string.slice(0, 4)) {
+		case "0000": case "000": case "00": case "0": case "": return "0";
+		case "1000": case "100": case "10": case "1": return "1";
+		case "0100": case "010": case "01": return "2";
+		case "1100": case "110": case "11": return "3";
+		case "0010": case "001": return "4";
+		case "1010": case "101": return "5";
+		case "0110": case "011": return "6";
+		case "1110": case "111": return "7";
+		case "0001": return "8";
+		case "1001": return "9";
+		case "0101": return "a";
+		case "1101": return "b";
+		case "0011": return "c";
+		case "1011": return "d";
+		case "0111": return "e";
+		case "1111": return "f";
+	}
 }

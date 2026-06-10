@@ -186,6 +186,13 @@ input[type="text"] {
 	}
 }
 
+#save-pattern-preview {
+	border-bottom: var(--border-br);
+	border-right: var(--border-br);
+	border-top: var(--border-tl);
+	border-left: var(--border-tl);
+}
+
 .voted {
 	&[title="Upvote"] {
 		color: green;
