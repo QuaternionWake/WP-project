@@ -128,6 +128,7 @@ function stepGame() {
 	if (game.rows.length < maxRows) {
 		game.nextGeneration();
 		game.draw(document.getElementById("playfield"), 5);
+		updateNumRows();
 	}
 }
 
