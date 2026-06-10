@@ -69,6 +69,9 @@ function panPlayfield(event) {
 }
 
 function zoomPlayfield(event) {
+	event.preventDefault();
+	console.log("asdfas")
+
 	const canvas = document.getElementById("playfield");
 	const ctx = canvas.getContext("2d");
 
