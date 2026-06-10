@@ -78,6 +78,55 @@ function setCardVotes(card) {
 	voteCounts.title = upvotes_str + ", " + downvotes_str;
 }
 
+function favourite(event) {
+	if (!token) {
+		// TODO: handle not being logged in
+		return;
+	}
+
+	const card = event.target.parentNode.parentNode;
+	const unfavouriting = event.target.classList.contains("favorurited");
+
+	const patternId = card.dataset.id;
+	if (unfavouriting) {
+		event.target.classList.remove("favourited");
+		fetch("/favourite/", {
+			method: "DELETE",
+			headers: {
+				"Content-Type": "application/json",
+				"Authorization": "Bearer " + token
+			},
+			body: JSON.stringify({ patternId }),
+		});
+	} else {
+		event.target.classList.add("favourited");
+		fetch("/favourite/", {
+			method: "POST",
+			headers: {
+				"Content-Type": "application/json",
+				"Authorization": "Bearer " + token
+			},
+			body: JSON.stringify({ patternId }),
+		});
+	}
+}
+
+async function getUserFavourites() {
+	if (!token) {
+		// TODO: handle not being logged in
+		return;
+	}
+
+	await patternPromise;
+	const res = await fetch("/favourite/", { headers: { "Authorization": "Bearer " + token } });
+	const favourites = await res.json();
+	for (const favourite of favourites) {
+		const card = document.querySelector(`[data-id="${favourite.pattern_id}"]`);
+		const favouriteButton = card.querySelector(".favourite-button");
+		favouriteButton.classList.add("favourited");
+	}
+}
+
 function savePattern(event) {
 	event.preventDefault();
 	if (!token) {

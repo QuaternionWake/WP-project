@@ -193,6 +193,10 @@ input[type="text"] {
 	border-left: var(--border-tl);
 }
 
+.favourited {
+	color: goldenrod;
+}
+
 .voted {
 	&[title="Upvote"] {
 		color: green;

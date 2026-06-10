@@ -81,6 +81,11 @@ function onLogout() {
 	for (const b of voteButtons) {
 		b.classList.remove("voted");
 	}
+
+	const favouriteButtons = document.getElementsByClassName("favourite-button");
+	for (const b of favouriteButtons) {
+		b.classList.remove("favourited");
+	}
 }
 
 function onLogin(data) {
@@ -99,6 +104,7 @@ function onLogin(data) {
 
 	dialogCloseTimeout = setTimeout(closeDialogs, 1000);
 	getUserVotes();
+	getUserFavourites();
 }
 
 function onDialogClose(event) {
