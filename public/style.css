@@ -13,7 +13,7 @@ body {
 	min-width: 100vw;
 	grid-template-areas:
 		"header header"
-		"game  sidebar"
+		"main  sidebar"
 		"footer footer";
 	grid-template-rows: max-content max-content auto;
 	grid-template-columns: auto 1fr;
@@ -121,7 +121,7 @@ input[type="text"] {
 }
 
 #playfield-container {
-	grid-area: game;
+	grid-area: main;
 }
 
 #playfield {
@@ -143,16 +143,39 @@ input[type="text"] {
 	border-right: var(--border-br);
 	border-top: var(--border-tl);
 	border-left: var(--border-tl);
-
-	& > h2 {
-		margin-top: 0;
-	}
 }
 
-#pattern-library {
+#pattern-browser-tab {
+	grid-area: main / sidebar;
+	padding: 10px;
+	min-height: 80vh;
+	background-color: var(--background);
+	border-bottom: var(--border-br);
+	border-right: var(--border-br);
+	border-top: var(--border-tl);
+	border-left: var(--border-tl);
+}
+
+#user-patterns-tab {
+	grid-area: main / sidebar;
+	padding: 10px;
+	min-height: 80vh;
+	background-color: var(--background);
+	border-bottom: var(--border-br);
+	border-right: var(--border-br);
+	border-top: var(--border-tl);
+	border-left: var(--border-tl);
+}
+
+section > h2 {
+	margin-top: 0;
+}
+
+.pattern-library {
 	display: grid;
 	grid-template-columns: repeat(auto-fill, 124px);
 	align-content: start;
+	justify-content: space-evenly;
 	gap: 10px;
 	overflow-y: scroll;
 }

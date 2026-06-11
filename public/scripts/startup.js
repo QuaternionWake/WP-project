@@ -3,7 +3,8 @@
 let patternPromise = fetch("/pattern/")
 	.then(res => res.json())
 	.then(json => {
-		const patternLibrary = document.getElementById("pattern-library");
+		const patternSidebar = document.getElementById("pattern-sidebar");
+		const patternBrowser = document.getElementById("pattern-browser");
 		const template = document.getElementById("pattern-card-template");
 		json.forEach(d => {
 			const clone = document.importNode(template.content, true);
@@ -18,22 +19,27 @@ let patternPromise = fetch("/pattern/")
 			clone.childNodes[1].setAttribute("data-upvotes", d.votes.up);
 			clone.childNodes[1].setAttribute("data-downvotes", d.votes.down);
 			setCardVotes(clone.childNodes[1]);
+			const clone2 = clone.cloneNode(true);
 			{
 				const canvas = clone.querySelector(".pattern-preview");
+				const canvas2 = clone2.querySelector(".pattern-preview");
 				const game = new Game();
 				game.setPatternStr(d.string);
 				for (let i=0; i<40; i++) {
 					game.nextGeneration();
 				}
 				game.draw(canvas, 2);
+				game.draw(canvas2, 2);
 			}
-			patternLibrary.appendChild(clone);
+			patternSidebar.appendChild(clone);
+			patternBrowser.appendChild(clone2);
 		});
 	});
 
 username = window.sessionStorage.getItem("username");
+userId = window.sessionStorage.getItem("userId");
 token = window.sessionStorage.getItem("token");
 
-if (username && token) {
-	onLogin({ username, token });
+if (username && userId && token) {
+	onLogin({ username, userId, token });
 }

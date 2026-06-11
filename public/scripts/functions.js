@@ -45,7 +45,7 @@ function vote(event, vote) {
 		card.dataset[vote + "votes"] = voteCount + 1;
 	}
 
-	setCardVotes(card);
+	setCardStateAll(card.dataset.id, unvoting ? null : vote, card.dataset.upvotes, card.dataset.downvotes);
 }
 
 async function getUserVotes() {
@@ -58,9 +58,42 @@ async function getUserVotes() {
 	const res = await fetch("/vote/get", { headers: { "Authorization": "Bearer " + token } });
 	const votes = await res.json();
 	for (const vote of votes) {
-		const card = document.querySelector(`[data-id="${vote.pattern_id}"]`);
-		const voteButton = card.querySelector(`[title=${vote.up ? "Upvote" :"Downvote"}]`);
-		voteButton.classList.add("voted");
+		setCardStateAll(vote.pattern_id, vote.up ? "up" : "down");
+		const cards = document.querySelectorAll(`[data-id="${vote.pattern_id}"]`);
+		for (const card of cards) {
+			const voteButton = card.querySelector(`[title=${vote.up ? "Upvote" :"Downvote"}]`);
+			voteButton.classList.add("voted");
+		}
+	}
+}
+
+function setCardStateAll(patternId, vote, upvotes, downvotes) {
+	const cards = document.querySelectorAll(`[data-id="${patternId}"]`);
+	for (const card of cards) {
+		if (vote !== undefined) {
+			const upvoteButton = card.querySelector("[title='Upvote']");
+			upvoteButton.classList.remove("voted");
+			const downvoteButton = card.querySelector("[title='Downvote']");
+			downvoteButton.classList.remove("voted");
+
+			switch (vote) {
+				case "up":   upvoteButton.classList.add("voted");   break;
+				case "down": downvoteButton.classList.add("voted"); break;
+				default:;
+			}
+		}
+
+		if (upvotes !== undefined) card.dataset.upvotes = upvotes;
+		if (downvotes !== undefined) card.dataset.downvotes = downvotes;
+
+		setCardVotes(card);
+	}
+}
+
+function setCardVotesAll(patternId) {
+	const cards = document.querySelectorAll(`[data-id="${patternId}"]`);
+	for (const card of cards) {
+		setCardVotes(card);
 	}
 }
 
@@ -84,11 +117,10 @@ function favourite(event) {
 	}
 
 	const card = event.target.parentNode.parentNode;
-	const unfavouriting = event.target.classList.contains("favorurited");
+	const unfavouriting = event.target.classList.contains("favourited");
 
 	const patternId = card.dataset.id;
 	if (unfavouriting) {
-		event.target.classList.remove("favourited");
 		fetch("/favourite/", {
 			method: "DELETE",
 			headers: {
@@ -98,7 +130,6 @@ function favourite(event) {
 			body: JSON.stringify({ patternId }),
 		});
 	} else {
-		event.target.classList.add("favourited");
 		fetch("/favourite/", {
 			method: "POST",
 			headers: {
@@ -108,6 +139,7 @@ function favourite(event) {
 			body: JSON.stringify({ patternId }),
 		});
 	}
+	setFavouritesAll(patternId, !unfavouriting);
 }
 
 async function getUserFavourites() {
@@ -120,9 +152,60 @@ async function getUserFavourites() {
 	const res = await fetch("/favourite/", { headers: { "Authorization": "Bearer " + token } });
 	const favourites = await res.json();
 	for (const favourite of favourites) {
-		const card = document.querySelector(`[data-id="${favourite.pattern_id}"]`);
-		const favouriteButton = card.querySelector(".favourite-button");
-		favouriteButton.classList.add("favourited");
+		setFavouritesAll(favourite.pattern_id, true);
+	}
+}
+
+function setFavouritesAll(patternId, favourite) {
+	const buttons = document.querySelectorAll(`[data-id="${patternId}"] .favourite-button`);
+	for (const button of buttons) {
+		if (favourite) {
+			button.classList.add("favourited");
+		} else {
+			button.classList.remove("favourited");
+		}
+	}
+}
+
+async function getUserPatterns() {
+	if (!token) {
+		// TODO: handle not being logged in
+		return;
+	}
+
+	const patterns = await fetch(`/pattern/?userId=${userId}`);
+
+	const userPatterns = document.getElementById("user-patterns");
+	for (const pat of await patterns.json()) {
+		const template = document.getElementById("pattern-card-template");
+		const clone = document.importNode(template.content, true);
+		clone.childNodes[1].setAttribute("data-id", pat.id);
+		clone.childNodes[1].setAttribute("data-string", pat.string);
+		const patternName = clone.querySelector(".pattern-name");
+		patternName.innerHTML = pat.name;
+		patternName.title = patternName.innerHTML;
+		const patternAuthor = clone.querySelector(".pattern-author");
+		patternAuthor.innerHTML += pat.user.name;
+		patternAuthor.title = patternAuthor.innerHTML;
+		clone.childNodes[1].setAttribute("data-upvotes", pat.votes.up);
+		clone.childNodes[1].setAttribute("data-downvotes", pat.votes.down);
+		setCardVotes(clone.childNodes[1]);
+		{
+			const canvas = clone.querySelector(".pattern-preview");
+			const game = new Game();
+			game.setPatternStr(pat.string);
+			for (let i=0; i<40; i++) {
+				game.nextGeneration();
+			}
+			game.draw(canvas, 2);
+		}
+		const trash = document.createElement("span");
+		trash.innerHTML = "🗑";
+		trash.classList = "button"
+		trash.onclick = deletePattern;
+		const gap = clone.querySelector(".max-gap");
+		gap.insertAdjacentElement("beforebegin", trash);
+		userPatterns.appendChild(clone);
 	}
 }
 
@@ -143,6 +226,25 @@ function savePattern(event) {
 			"Authorization": "Bearer " + token
 		},
 		body: JSON.stringify({ name, string }),
+	});
+}
+
+function deletePattern(event) {
+	if (!token) {
+		// TODO: handle not being logged in
+		return;
+	}
+
+	const card = event.target.parentNode.parentNode;
+
+	const patternId = card.dataset.id;
+	fetch("/pattern/", {
+		method: "DELETE",
+		headers: {
+			"Content-Type": "application/json",
+			"Authorization": "Bearer " + token,
+		},
+		body: JSON.stringify({ id: patternId }),
 	});
 }
 

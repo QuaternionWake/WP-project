@@ -12,7 +12,7 @@ exports.register = async (req, res) => {
 		const user = await User.create({ name: username, password });
 		const token = generateToken(user.id);
 
-		res.status(201).json({ message: "User registered successfully", token, username: user.name });
+		res.status(201).json({ message: "User registered successfully", token, userId: user.id, username: user.name });
 	} catch (err) {
 		return res.status(500).json({ error: err.message });
 	}
@@ -33,7 +33,7 @@ exports.login = async (req, res) => {
 
 		const token = generateToken(user.id);
 
-		res.json({ message: "Login successful", token, username: user.name });
+		res.json({ message: "Login successful", token, userId: user.id, username: user.name });
 	} catch (err) {
 		return res.status(500).json({ error: err.message });
 	}

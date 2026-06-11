@@ -1,4 +1,5 @@
 let username = null;
+let userId = null;
 let token = null;
 
 async function login(event) {
@@ -65,9 +66,11 @@ function closeDialogs() {
 
 function onLogout() {
 	username = null;
+	userId = null;
 	token = null;
 
 	window.sessionStorage.removeItem("username");
+	window.sessionStorage.removeItem("userId");
 	window.sessionStorage.removeItem("token");
 
 	const loggedInDiv = document.getElementById("logged-in");
@@ -90,9 +93,11 @@ function onLogout() {
 
 function onLogin(data) {
 	username = data.username;
+	userId = data.userId;
 	token = data.token;
 
 	window.sessionStorage.setItem("username", username);
+	window.sessionStorage.setItem("userId", userId);
 	window.sessionStorage.setItem("token", token);
 
 	const usernameButton = document.getElementById("username-btn");
@@ -105,6 +110,7 @@ function onLogin(data) {
 	dialogCloseTimeout = setTimeout(closeDialogs, 1000);
 	getUserVotes();
 	getUserFavourites();
+	getUserPatterns();
 }
 
 function onDialogClose(event) {
