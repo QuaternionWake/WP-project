@@ -145,6 +145,25 @@ input[type="text"] {
 	border-left: var(--border-tl);
 }
 
+@media (max-width: 790px) {
+	body {
+		grid-template-areas:
+			"header"
+			"main"
+			"sidebar"
+			"footer";
+	}
+
+	#playfield-container {
+		width: 100vw;
+		background-color: var(--background);
+	}
+
+	#sidebar {
+		height: unset;
+	}
+}
+
 #pattern-browser-tab {
 	grid-area: main / sidebar;
 	padding: 10px;

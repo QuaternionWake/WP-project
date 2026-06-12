@@ -15,5 +15,6 @@ Favourite.belongsTo(Pattern, { foreignKey: "pattern_id" });
 
 Pattern.belongsTo(User, { foreignKey: "user_id" });
 Pattern.hasMany(Vote, { foreignKey: "pattern_id" });
+Pattern.hasMany(Favourite, { foreignKey: "pattern_id" });
 
 module.exports = { User, Vote, Pattern };
