@@ -167,6 +167,42 @@ function setFavouritesAll(patternId, favourite) {
 	}
 }
 
+async function getUserFavouritePatterns() {
+	if (!token) {
+		// TODO: handle not being logged in
+		return;
+	}
+
+	const patterns = await fetch(`/pattern/?userId=${userId}&favourites=true`);
+
+	const patternSidebar = document.getElementById("pattern-sidebar");
+	for (const pat of await patterns.json()) {
+		const template = document.getElementById("pattern-card-template");
+		const clone = document.importNode(template.content, true);
+		clone.childNodes[1].setAttribute("data-id", pat.id);
+		clone.childNodes[1].setAttribute("data-string", pat.string);
+		const patternName = clone.querySelector(".pattern-name");
+		patternName.innerHTML = pat.name;
+		patternName.title = patternName.innerHTML;
+		const patternAuthor = clone.querySelector(".pattern-author");
+		patternAuthor.innerHTML += pat.user.name;
+		patternAuthor.title = patternAuthor.innerHTML;
+		clone.childNodes[1].setAttribute("data-upvotes", pat.votes.up);
+		clone.childNodes[1].setAttribute("data-downvotes", pat.votes.down);
+		setCardVotes(clone.childNodes[1]);
+		{
+			const canvas = clone.querySelector(".pattern-preview");
+			const game = new Game();
+			game.setPatternStr(pat.string);
+			for (let i=0; i<40; i++) {
+				game.nextGeneration();
+			}
+			game.draw(canvas, 2);
+		}
+		patternSidebar.appendChild(clone);
+	}
+}
+
 async function getUserPatterns() {
 	if (!token) {
 		// TODO: handle not being logged in

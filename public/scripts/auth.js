@@ -80,6 +80,9 @@ function onLogout() {
 	const usernameButton = document.getElementById("username-btn");
 	usernameButton.innerHTML = "";
 
+	const patternSidebar = document.getElementById("pattern-sidebar");
+	patternSidebar.innerHTML = "";
+
 	const voteButtons = document.getElementsByClassName("vote-button");
 	for (const b of voteButtons) {
 		b.classList.remove("voted");
@@ -110,6 +113,7 @@ function onLogin(data) {
 	dialogCloseTimeout = setTimeout(closeDialogs, 1000);
 	getUserVotes();
 	getUserFavourites();
+	getUserFavouritePatterns();
 	getUserPatterns();
 }
 
