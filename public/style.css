@@ -152,10 +152,11 @@ input[type="text"] {
 			"main"
 			"sidebar"
 			"footer";
+		grid-template-columns: auto;
+		grid-template-rows: max-content max-content max-content auto;
 	}
 
 	#playfield-container {
-		width: 100vw;
 		background-color: var(--background);
 	}
 
