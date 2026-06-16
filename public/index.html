@@ -43,7 +43,7 @@
 				width="600" height="600"></canvas>
 		<div class="flex-row button-bar">
 			<span style="margin-left: .5em;">Starting position: </span>
-			<input type="text" id="starting-position-input" placeholder="Binary string (e.g. 11001011)">
+			<input type="text" id="starting-position-input" placeholder="Binary string (e.g. 11001011)" onkeypress="return restrictToBinary(event)">
 			<div class="max-gap"></div>
 			<button id="set-starting-position-button" class="bar-button" onclick="setStartingPosition()">Set position</button>
 			<button id="save-starting-position-button" class="bar-button" command="show-modal" commandfor="save-pattern-dialog" onclick="setupSavePatternCanvas()">Save</button>

@@ -43,7 +43,7 @@ class Game {
 		this.rows.forEach((row, y) => {
 			row.forEach((cell, x) => {
 				if (cell) {
-					ctx.fillRect((x-y)*scale, y*scale, 1*scale, 1*scale);
+					ctx.fillRect((x-y)*scale, y*scale, scale, scale);
 				}
 			});
 		});
@@ -98,22 +98,16 @@ document.addEventListener("DOMContentLoaded", () => {
 	game.randomize();
 	timeoutFn();
 	document.getElementById("max-rows-input").value = maxRows;
+	document.getElementById("play-button").innerHTML = "Pause";
 });
 
 function timeoutFn() {
-	game.nextGeneration();
-	game.draw(document.getElementById("playfield"), 5);
 	if (game.rows.length < maxRows) {
-		timeout = setTimeout(timeoutFn, 20);
-	} else {
-		timeout = null;
+		game.nextGeneration();
+		game.draw(document.getElementById("playfield"), 5);
+		updateNumRows();
 	}
-	updateNumRows();
-	setPlayButtonState();
-}
-
-function saveStartingPosition() {
-	// TODO
+	timeout = setTimeout(timeoutFn, 20);
 }
 
 function setStartingPosition() {
@@ -132,13 +126,15 @@ function stepGame() {
 }
 
 function playPauseGame() {
-	if (timeout === null && game.rows.length < maxRows) {
+	const playButton = document.getElementById("play-button");
+	if (playButton.innerHTML === "Play") {
 		timeoutFn();
+		playButton.innerHTML = "Pause";
 	} else {
 		clearTimeout(timeout);
 		timeout = null;
+		playButton.innerHTML = "Play";
 	}
-	setPlayButtonState();
 }
 
 function clearGame() {
@@ -151,15 +147,6 @@ function randomizeGame() {
 	game.randomize();
 	game.draw(document.getElementById("playfield"), 5);
 	updateNumRows();
-}
-
-function setPlayButtonState() {
-	const playButton = document.getElementById("play-button");
-	if (timeout === null) {
-		playButton.innerHTML = "Play";
-	} else {
-		playButton.innerHTML = "Pause";
-	}
 }
 
 function updateNumRows() {
@@ -180,6 +167,10 @@ function loadGame(element) {
 	game = new Game();
 	game.setPatternStr(element.parentNode.dataset.string);
 	timeoutFn();
+}
+
+function restrictToBinary(event) {
+	return event.key === "1" || event.key ==="0";
 }
 
 function patternFromString(string) {
