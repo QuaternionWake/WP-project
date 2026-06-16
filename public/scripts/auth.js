@@ -87,8 +87,8 @@ function onLogout() {
 	loggedInDiv.style = "display: none";
 	const loggedOutDiv = document.getElementById("logged-out");
 	loggedOutDiv.style = "";
-	const usernameButton = document.getElementById("username-btn");
-	usernameButton.innerHTML = "";
+	const usernameSpan = document.getElementById("username");
+	usernameSpan.innerHTML = "";
 
 	const patternSidebar = document.getElementById("pattern-sidebar");
 	patternSidebar.innerHTML = "";
@@ -113,8 +113,8 @@ function onLogin(data) {
 	window.sessionStorage.setItem("userId", userId);
 	window.sessionStorage.setItem("token", token);
 
-	const usernameButton = document.getElementById("username-btn");
-	usernameButton.innerHTML = username;
+	const usernameSpan = document.getElementById("username");
+	usernameSpan.innerHTML = username;
 	const loggedInDiv = document.getElementById("logged-in");
 	loggedInDiv.style = "";
 	const loggedOutDiv = document.getElementById("logged-out");
