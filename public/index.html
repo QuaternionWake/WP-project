@@ -73,8 +73,28 @@
 		<div id="user-patterns" class="pattern-library"></div>
 	</section>
 
+	<section id="references-tab" class="tab tab-references" style="display: none">
+		<h2>References</h2>
+			<ul>
+				<li><img class="favicon" src="https://developer.mozilla.org/favicon.ico" alt="MDN favicon"> <a href="https://developer.mozilla.org">MDN</a></li>
+				<li><img class="favicon" src="https://www.w3schools.com/favicon.ico" alt="W3Schools favicon"> <a href="https://www.w3schools.com">W3Schools</a></li>
+				<li><img class="favicon" src="https://stackoverflow.com/favicon.ico" alt="Stack Overflow favicon"> <a href="https://stackoverflow.com">Stack Overflow</a></li>
+			</ul>
+	</section>
+
 	<footer>
-		<span>TODO: footer</span>
+		<h3 style="margin: 0">About</h3>
+		<p>
+			<a href="https://en.wikipedia.org/wiki/Rule_90">Rule 90</a> (sometimas also
+			called the Sierpiński automaton) a one-dimensional
+			<a href="https://en.wikipedia.org/wiki/Cellular_automaton">cellular automaton</a>
+			where the next state of a cell is the exclusive or (XOR) of its two neighbors.
+			When visualizing one-dimencional cellular automata, it is common to represent
+			time as the Y axis, hence why you are seeing more than a single line on your
+			screen. If this automaton interests you, you can find it and many more like it
+			on <a href="https://conwaylife.com">Conwaylife</a>.
+ 		</p>
+		<span class="button" onclick="switchTab('references')" style="text-decoration: underline">See references</span>
 	</footer>
 
 	<dialog id="login-dialog" onclose="onDialogClose(event)">
