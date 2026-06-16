@@ -1,10 +1,7 @@
 "use strict";
 
 function vote(event, vote) {
-	if (!token) {
-		// TODO: handle not being logged in
-		return;
-	}
+	if (!token) return;
 
 	const card = event.target.parentNode.parentNode;
 	const unvoting = event.target.classList.contains("voted");
@@ -49,10 +46,7 @@ function vote(event, vote) {
 }
 
 async function getUserVotes() {
-	if (!token) {
-		// TODO: handle not being logged in
-		return;
-	}
+	if (!token) return;
 
 	await patternPromise;
 	const res = await fetch("/vote/get", { headers: { "Authorization": "Bearer " + token } });
@@ -111,10 +105,7 @@ function setCardVotes(card) {
 }
 
 function favourite(event) {
-	if (!token) {
-		// TODO: handle not being logged in
-		return;
-	}
+	if (!token) return;
 
 	const card = event.target.parentNode.parentNode;
 	const unfavouriting = event.target.classList.contains("favourited");
@@ -143,10 +134,7 @@ function favourite(event) {
 }
 
 async function getUserFavourites() {
-	if (!token) {
-		// TODO: handle not being logged in
-		return;
-	}
+	if (!token) return;
 
 	await patternPromise;
 	const res = await fetch("/favourite/", { headers: { "Authorization": "Bearer " + token } });
@@ -168,10 +156,7 @@ function setFavouritesAll(patternId, favourite) {
 }
 
 async function getUserFavouritePatterns() {
-	if (!token) {
-		// TODO: handle not being logged in
-		return;
-	}
+	if (!token) return;
 
 	const patterns = await fetch(`/pattern/?userId=${userId}&favourites=true`);
 
@@ -204,10 +189,7 @@ async function getUserFavouritePatterns() {
 }
 
 async function getUserPatterns() {
-	if (!token) {
-		// TODO: handle not being logged in
-		return;
-	}
+	if (!token) return;
 
 	const patterns = await fetch(`/pattern/?userId=${userId}`);
 
@@ -247,13 +229,23 @@ async function getUserPatterns() {
 
 function savePattern(event) {
 	event.preventDefault();
-	if (!token) {
-		// TODO: handle not being logged in
-		return;
-	}
+	if (!token) return;
 
 	const name = new FormData(document.getElementById("save-pattern-form")).get("name");
 	const string = binaryToHex(document.getElementById("starting-position-input").value);
+
+	if (name.length < 3) {
+		showMsg("Pattern name too short.", "save-pattern-msg", "msg msg-failure");
+		return;
+	}
+
+	if (string.length === 0) {
+		showMsg("Pattern is empty.", "save-pattern-msg", "msg msg-failure");
+		return;
+	} else if (string.length > 128) {
+		showMsg("Pattern too large.", "save-pattern-msg", "msg msg-failure");
+		return;
+	}
 
 	fetch("/pattern/", {
 		method: "POST",
@@ -266,10 +258,7 @@ function savePattern(event) {
 }
 
 function deletePattern(event) {
-	if (!token) {
-		// TODO: handle not being logged in
-		return;
-	}
+	if (!token) return;
 
 	const card = event.target.parentNode.parentNode;
 

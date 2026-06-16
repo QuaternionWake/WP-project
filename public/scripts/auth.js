@@ -29,6 +29,16 @@ async function register(event) {
 	event.preventDefault();
 
 	const form = Object.fromEntries(new FormData(document.getElementById("register-form")));
+
+	if (form["username"].length < 3) {
+		showMsg("Username too short.", "register-msg", "msg msg-failure");
+		return;
+	}
+	if (form["password"].length < 6) {
+		showMsg("Password too short.", "register-msg", "msg msg-failure");
+		return;
+	}
+
 	if (form["password"] !== form["confirm-password"]) {
 		showMsg("Passwords don't match.", "register-msg", "msg msg-failure");
 		return;

@@ -4,6 +4,18 @@ const { generateToken } = require("./token.js");
 exports.register = async (req, res) => {
 	try {
 		const { username, password } = req.body;
+		if (username.length > 32) {
+			return res.status(400).json({ error: "Username too long" });
+		} else if (username.length < 3) {
+			return res.status(400).json({ error: "Username too short" });
+		}
+
+		if (password.length > 64) {
+			return res.status(400).json({ error: "Password too long" });
+		} else if (password.length < 6) {
+			return res.status(400).json({ error: "Password too short" });
+		}
+
 		const userExists = await User.findOne({ where: { name: username }});
 		if (userExists) {
 			return res.status(400).json({ error: "Username already exists" });

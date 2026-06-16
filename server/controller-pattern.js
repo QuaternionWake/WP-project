@@ -9,6 +9,18 @@ exports.createPattern = async (req, res) => {
 		const { name, string } = req.body;
 		const userId = req.userId;
 
+		if (name.length > 64) {
+			return res.status(400).json({ error: "Pattern name too long" });
+		} else if (name.length < 3) {
+			return res.status(400).json({ error: "Pattern name too short" });
+		}
+
+		if (string.length === 0) {
+			return res.status(400).json({ error: "Pattern string is empty" });
+		} else if (string.length > 128) {
+			return res.status(400).json({ error: "Pattern string too long" });
+		}
+
 		await Pattern.create({ user_id: userId, name, string });
 		res.status(201).json({ message: "Pattern created" });
 	} catch (err) {
